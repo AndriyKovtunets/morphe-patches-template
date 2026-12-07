@@ -1,6 +1,6 @@
 package app.morphe.patches.gboard.layout.uk
 
-import app.revanced.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.resourcePatch
 import org.w3c.dom.Element
 
 @Suppress("unused")
@@ -23,7 +23,6 @@ val ukrainianCompactLayoutPatch = resourcePatch(
             "Я" to "'"
         )
 
-        // Крайні праві слоти у сітці 12-12-10, які займають Ї, ' та Ґ
         val rightmostSlotsToRemove = setOf(
             "@id/key_pos_0_11", // Ї
             "@id/key_pos_1_11", // '
@@ -38,7 +37,7 @@ val ukrainianCompactLayoutPatch = resourcePatch(
             "softkey_apostrophe"
         )
 
-        // 1. Додаємо ї, ґ, ' у long-press для і, г, я (підтримка обох форматів Gboard: <param> і <action>)
+        // 1. Додаємо ї, ґ, ' у long-press для і, г, я
         xmlDir.listFiles { _, name ->
             name.contains("softkeys") && name.contains("uk") && name.endsWith(".xml")
         }?.forEach { file ->
@@ -65,7 +64,6 @@ val ukrainianCompactLayoutPatch = resourcePatch(
                         if (longPressParam != null) {
                             val current = longPressParam.getAttribute("value")
                             if (!current.contains(additionFromParam)) {
-                                // Ставимо першим (для Г це буде "ґ,6", тож ґ спрацює одразу)
                                 longPressParam.setAttribute("value", "$additionFromParam,$current")
                             }
                         } else {
@@ -112,7 +110,7 @@ val ukrainianCompactLayoutPatch = resourcePatch(
             }
         }
 
-        // 2. Видаляємо мапінг клавіш Ї, ', Ґ з українських keymapping-файлів
+        // 2. Видаляємо крайні праві слоти та мапінг клавіш Ї, ', Ґ
         xmlDir.listFiles { _, name ->
             name.contains("keymapping") && name.contains("uk") && name.endsWith(".xml")
         }?.forEach { file ->
@@ -133,7 +131,7 @@ val ukrainianCompactLayoutPatch = resourcePatch(
             }
         }
 
-        // 3. Перемикаємо сітку української клавіатури з 12_12_10 на 11_11_9, щоб прибрати порожні слоти
+        // 3. Перемикаємо сітку української клавіатури з 12_12_10 на 11_11_9
         xmlDir.listFiles { _, name ->
             name.contains("uk") && name.endsWith(".xml")
         }?.forEach { file ->
