@@ -1,5 +1,6 @@
 package app.morphe.patches.gboard.layout.uk
 
+import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.resourcePatch
 import org.w3c.dom.Element
 
@@ -8,7 +9,7 @@ val ukrainianCompactLayoutPatch = resourcePatch(
     name = "Compact Ukrainian layout (11-11-9)",
     description = "Moves ї, ґ, ' under long-press of і, г, я and switches the grid from 12-12-10 to 11-11-9 without empty gaps.",
 ) {
-    compatibleWith("com.google.android.inputmethod.latin")
+    compatibleWith(Compatibility("com.google.android.inputmethod.latin"))
 
     execute {
         val xmlDir = get("res/xml")
